@@ -15,15 +15,32 @@ function loadExpenses() {
   }
 }
 
+function loadTheme() {
+  const saved = localStorage.getItem("theme");
+  if (saved) return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
 export default function App() {
-  // Lazy initial state: read localStorage only once, on first render
   const [expenses, setExpenses] = useState(loadExpenses);
   const [filter, setFilter] = useState("All");
+  const [theme, setTheme] = useState(loadTheme);
 
-  // Persist whenever the expenses array changes
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
   }, [expenses]);
+
+  // Apply the theme to <html> and remember it
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  }
 
   function addExpense(expense) {
     setExpenses((prev) => [{ id: crypto.randomUUID(), ...expense }, ...prev]);
@@ -39,7 +56,12 @@ export default function App() {
 
   return (
     <main className="app">
-      <h1>Expense Tracker</h1>
+      <div className="header">
+        <h1>Expense Tracker</h1>
+        <button className="theme-toggle" onClick={toggleTheme}>
+          {theme === "dark" ? "Light mode" : "Dark mode"}
+        </button>
+      </div>
       <Summary expenses={expenses} total={total} filter={filter} />
       <ExpenseForm onAdd={addExpense} />
       <div className="filter">

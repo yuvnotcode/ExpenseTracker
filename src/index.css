@@ -7,6 +7,23 @@
   --danger: #b42318;
   --muted: #5b6785;
 }
+:root { --summary-bg: #14213d; color-scheme: light; }
+
+[data-theme="dark"] {
+  --ink: #e6ebf7;
+  --paper: #0f1626;
+  --card: #18233b;
+  --line: #2a3757;
+  --accent: #2fae84;
+  --danger: #f97066;
+  --muted: #97a3c2;
+  --summary-bg: #1f2d52;
+  color-scheme: dark;
+}
+
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.header h1 { margin: 0; }
+.theme-toggle { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -17,7 +34,7 @@ body {
 .app { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
 h1 { font-size: 1.6rem; margin: 0 0 20px; }
 
-.summary { background: var(--ink); color: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.summary { background: var(--summary-bg); color: #fff; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
 .total-label { margin: 0; color: #b8c2dc; font-size: 0.9rem; }
 .total { margin: 4px 0 16px; font-size: 2.2rem; font-weight: 700; }
 .bar-row { display: grid; grid-template-columns: 80px 1fr 64px; gap: 10px; align-items: center; font-size: 0.85rem; margin-top: 6px; }
@@ -28,8 +45,7 @@ h1 { font-size: 1.6rem; margin: 0 0 20px; }
 .form { display: grid; grid-template-columns: 1fr 120px 120px; gap: 8px; margin-bottom: 16px; }
 .form button { grid-column: 1 / -1; }
 .error { grid-column: 1 / -1; color: var(--danger); margin: 0; font-size: 0.9rem; }
-input, select { padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: var(--card); }
-input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input, select { padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: var(--card); color: var(--ink); }input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button { padding: 10px 14px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
 button:hover { filter: brightness(1.08); }
 
